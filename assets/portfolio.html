@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-Powered Influencer BD Assistant · 项目作品集</title>
+<style>
+  :root{
+    --primary:#1F3A93; --primary-light:#3B5BDB; --bg:#F5F7FB; --card:#FFFFFF;
+    --text:#1A1A2E; --muted:#6B7280; --border:#E5E7EB; --green:#16A34A;
+    --amber:#F59E0B; --red:#DC2626; --blue:#3B82F6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  /* nav */
+  nav{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);z-index:20}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{font-weight:900;color:var(--primary);font-size:17px}
+  .nav-links{display:flex;gap:22px;font-size:14px}
+  .nav-links a{color:var(--muted);text-decoration:none}
+  .nav-links a:hover{color:var(--primary)}
+  /* hero */
+  header{padding:64px 0 40px}
+  .tag{display:inline-block;font-size:13px;color:var(--primary);background:#EAF0FF;border:1px solid #D6E0FF;border-radius:999px;padding:4px 14px;margin-bottom:18px}
+  h1{font-size:34px;font-weight:900;line-height:1.3;margin-bottom:16px}
+  .lead{font-size:17px;color:var(--muted);max-width:720px}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .chip{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:8px 14px;font-size:13px;color:var(--text)}
+  .chip b{color:var(--primary)}
+  /* sections */
+  section{padding:40px 0}
+  h2{font-size:24px;font-weight:800;margin-bottom:8px}
+  .sub{color:var(--muted);font-size:14px;margin-bottom:24px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+  .card h3{font-size:16px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .card p{font-size:14px;color:var(--muted)}
+  .icon{width:34px;height:34px;border-radius:10px;background:#EAF0FF;color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:17px;flex:none}
+  /* tech table */
+  table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--border)}
+  th,td{padding:14px 18px;text-align:left;font-size:14px;border-bottom:1px solid var(--border)}
+  th{background:#F8FAFF;font-weight:700;color:var(--primary)}
+  td:first-child{font-weight:600;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  /* score bars */
+  .dim{margin-bottom:16px}
+  .dim-head{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+  .dim-head b{font-weight:600}
+  .dim-head span{color:var(--muted)}
+  .bar{height:8px;background:#EEF1F6;border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--primary-light),var(--primary));border-radius:999px}
+  /* split boundary */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .col{border-radius:16px;padding:22px;border:1px solid var(--border)}
+  .col.auto{background:#F0FDF4;border-color:#BBECC9}
+  .col.manual{background:#FFFBEB;border-color:#FDE9B8}
+  .col h3{margin-bottom:12px;font-size:16px}
+  .col ul{list-style:none}
+  .col li{font-size:14px;padding:7px 0 7px 24px;position:relative;color:var(--text)}
+  .col.auto li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
+  .col.manual li::before{content:"✎";position:absolute;left:0;color:var(--amber);font-weight:700}
+  /* funnel */
+  .funnel{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .fstage{display:flex;align-items:center;gap:12px;font-size:14px}
+  .fstage .label{width:150px;flex:none}
+  .fstage .track{flex:1;height:26px;background:#EEF1F6;border-radius:8px;overflow:hidden}
+  .fstage .fill{height:100%;background:linear-gradient(90deg,var(--primary-light),var(--primary));border-radius:8px;display:flex;align-items:center;padding-left:10px;color:#fff;font-size:12px}
+  /* cta */
+  .cta{background:var(--primary);border-radius:20px;padding:36px;color:#fff;text-align:center}
+  .cta h2{color:#fff}
+  .cta p{color:#D6E0FF;margin:10px 0 20px}
+  .btn{display:inline-block;background:#fff;color:var(--primary);font-weight:700;text-decoration:none;padding:12px 26px;border-radius:12px}
+  .btn-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+  .btn.alt{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+  .note{font-size:13px;color:var(--muted);margin-top:14px}
+  footer{padding:30px 0 50px;text-align:center;font-size:13px;color:var(--muted)}
+  @media(max-width:640px){.split{grid-template-columns:1fr}.nav-links{display:none}h1{font-size:26px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <div class="brand">🚀 Influencer BD Assistant</div>
+    <div class="nav-links">
+      <a href="#overview">概览</a>
+      <a href="#modules">模块</a>
+      <a href="#score">评分引擎</a>
+      <a href="#boundary">自动化边界</a>
+      <a href="#deploy">访问</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <span class="tag">跨境电商 · 海外达人营销 · 个人实践项目</span>
+    <h1>AI-Powered Influencer BD Assistant<br>海外达人 BD 智能工作台</h1>
+    <p class="lead">一个从 0 到 1 搭建的达人合作流程辅助工具：覆盖品牌管理、达人入库、多维评分匹配、开发信草稿、Prompt 模板、跟进台账、回复分析与数据看板，零 API Key 即可本地运行，并部署到公网可访问。</p>
+    <div class="meta">
+      <div class="chip"><b>技术栈</b> Python · Streamlit · Pandas · Plotly · SQLite</div>
+      <div class="chip"><b>演示数据</b> 30 条样例达人</div>
+      <div class="chip"><b>驱动方式</b> 规则 / 模板，无大模型 API</div>
+      <div class="chip"><b>部署</b> ModelScope 创空间（公网可访问）</div>
+    </div>
+  </div>
+</header>
+
+<section id="overview">
+  <div class="wrap">
+    <h2>项目概览</h2>
+    <p class="sub">面向 DTC 家居生活类品牌的达人建联（BD）场景，把"找人 → 评估 → 起草话术 → 跟进 → 复盘"流程工具化。</p>
+    <div class="grid">
+      <div class="card"><div class="icon">🎯</div><h3>流程闭环</h3><p>从品牌信息录入到 BD 漏斗复盘，九个模块串起一条完整的达人跟进链路。</p></div>
+      <div class="card"><div class="icon">📊</div><h3>数据可解释</h3><p>每个评分维度附判断理由与数据缺口标注，缺失信息给中性分，不臆测、不编造。</p></div>
+      <div class="card"><div class="icon">🔒</div><h3>本地优先</h3><p>SQLite 本地持久化，核心功能无需任何 API Key；配置项集中管理，便于调整策略。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="modules">
+  <div class="wrap">
+    <h2>功能模块</h2>
+    <p class="sub">按 BD 工作流顺序排列，对应应用内的九个页面。</p>
+    <div class="grid">
+      <div class="card"><h3><span class="icon">🏷️</span>品牌管理</h3><p>录入品牌、产品、类目、目标市场与受众、卖点、竞品、合作预算与活动目标，作为匹配和文案的背景。</p></div>
+      <div class="card"><h3><span class="icon">👥</span>达人数据库</h3><p>16 个字段记录达人平台、主页、粉丝、均播、互动率、受众画像、联系方式与历史合作，支持增删改与批量导入。</p></div>
+      <div class="card"><h3><span class="icon">🎯</span>评分匹配</h3><p>六维加权打分与五档推荐分级，权重可调；返回每维理由、总分与排名，标注数据缺口。</p></div>
+      <div class="card"><h3><span class="icon">✉️</span>开发信生成</h3><p>按类目与风格匹配场景角度，输出正式 / 轻松 / 简短三种英文邮件草稿，附中文对照、备选主题行与合作形式建议。</p></div>
+      <div class="card"><h3><span class="icon">🧪</span>Prompt 工程库</h3><p>8 类 BD 场景模板（调研、评分、建联、跟进、谈判、效果分析、竞品、回复分析），按 Role / Task / Constraints / Output 结构组织。</p></div>
+      <div class="card"><h3><span class="icon">🤝</span>BD CRM 台账</h3><p>9 个合作阶段跟进管理，记录联系 / 回复 / 跟进时间、报价、合作形式与备注，保留带时间戳的跟进历史。</p></div>
+      <div class="card"><h3><span class="icon">💬</span>回复分析器</h3><p>规则识别意向、报价、要样品 / 佣金 / 独家等信号，判定合作意向并提示商务风险，生成对应回复草稿。</p></div>
+      <div class="card"><h3><span class="icon">📈</span>总览看板</h3><p>达人、合格数、邮件、回复、成交等指标卡片，平台 / 地区 / 类目分布图表，以及完整 BD 漏斗。</p></div>
+      <div class="card"><h3><span class="icon">⚙️</span>效率与设置</h3><p>记录不同任务在工具辅助与手动模式下的耗时做对比；评分权重可在设置页调整。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="score">
+  <div class="wrap">
+    <h2>六维加权评分引擎</h2>
+    <p class="sub">每个维度先打 0–10 原始分，按权重折算到 0–100；缺失字段给中性分并标记 unknown / partial。</p>
+    <div class="card">
+      <div class="dim">
+        <div class="dim-head"><b>内容领域匹配 Niche Relevance</b><span>权重 25%</span></div>
+        <div class="bar"><i style="width:25%"></i></div>
+      </div>
+      <div class="dim">
+        <div class="dim-head"><b>目标市场匹配 Target Market</b><span>权重 20%</span></div>
+        <div class="bar"><i style="width:20%"></i></div>
+      </div>
+      <div class="dim">
+        <div class="dim-head"><b>受众匹配 Audience Fit</b><span>权重 20%</span></div>
+        <div class="bar"><i style="width:20%"></i></div>
+      </div>
+      <div class="dim">
+        <div class="dim-head"><b>内容质量与风格 Content Quality</b><span>权重 15%</span></div>
+        <div class="bar"><i style="width:15%"></i></div>
+      </div>
+      <div class="dim">
+        <div class="dim-head"><b>互动表现 Engagement</b><span>权重 10%</span></div>
+        <div class="bar"><i style="width:10%"></i></div>
+      </div>
+      <div class="dim">
+        <div class="dim-head"><b>预算适配 Budget Fit</b><span>权重 10%</span></div>
+        <div class="bar"><i style="width:10%"></i></div>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:18px">
+      <div class="card"><h3>分级结果</h3><p>90+ Highly Recommended · 80+ Strong Match · 70+ Potential Match · 60+ Low Priority · 60 以下 Not Recommended，每档带颜色标识。</p></div>
+      <div class="card"><h3>设计取舍</h3><p>粉丝量不作为主导信号，内容质量上偏好 1w–20w 中部达人，避免超大号互动偏低；互动率过低会标注疑似刷量风险。</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>BD 漏斗视图</h2>
+    <p class="sub">看板按阶段统计；生成草稿数与真实发送数分开计算，发送状态以 CRM 中真实记录为准。</p>
+    <div class="card">
+      <div class="funnel">
+        <div class="fstage"><div class="label">达人总数</div><div class="track"><div class="fill" style="width:100%">30</div></div></div>
+        <div class="fstage"><div class="label">合格 ≥70 分</div><div class="track"><div class="fill" style="width:60%">18</div></div></div>
+        <div class="fstage"><div class="label">生成邮件草稿</div><div class="track"><div class="fill" style="width:35%">—</div></div></div>
+        <div class="fstage"><div class="label">真实已发送</div><div class="track"><div class="fill" style="width:20%">0</div></div></div>
+        <div class="fstage"><div class="label">收到回复</div><div class="track"><div class="fill" style="width:12%">0</div></div></div>
+        <div class="fstage"><div class="label">正向回复 / 成交</div><div class="track"><div class="fill" style="width:6%">0</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="boundary">
+  <div class="wrap">
+    <h2>自动化边界（如实说明）</h2>
+    <p class="sub">工具是 AI 辅助生成与管理，不宣称全自动爬取、自动发信或自动成交。</p>
+    <div class="split">
+      <div class="col auto">
+        <h3>✓ 系统自动完成</h3>
+        <ul>
+          <li>规则打分、分级与排名</li>
+          <li>模板拼接开发信草稿与备选标题</li>
+          <li>关键词规则归类达人回复、生成草稿</li>
+          <li>汇总指标、生成分布图与漏斗</li>
+          <li>空库时自动灌入演示数据</li>
+        </ul>
+      </div>
+      <div class="col manual">
+        <h3>✎ 仍需人工完成</h3>
+        <ul>
+          <li>在平台找达人并录入名单（无爬虫）</li>
+          <li>复制草稿到邮箱 / 私信真实发送（无发信接口）</li>
+          <li>跟进谈判、报价、寄样与成交</li>
+          <li>粘贴收到的回复并更新跟进状态</li>
+          <li>定期补充粉丝、互动等画像数据</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note" style="margin-top:16px">说明：30 条达人数据为内置演示样例，覆盖美 / 英 / 加 × TikTok / Instagram / YouTube × 五类类目，并非实时抓取的真实账号；项目未接入大模型 API、邮件服务或社媒接口。</p>
+  </div>
+</section>
+
+<section id="deploy">
+  <div class="wrap">
+    <div class="cta">
+      <h2>在线体验</h2>
+      <p>应用已部署上线，可选择任一链接查看界面与演示数据。</p>
+      <div class="btn-row">
+        <a class="btn" href="https://modelscope.cn/studios/bingbao123/influencer-bd-assistant" target="_blank" rel="noopener">ModelScope 在线 Demo</a>
+        <a class="btn alt" href="https://influencer-bd-assistant-y8rrcgwbsciicxb9xpb52t.streamlit.app/" target="_blank" rel="noopener">Streamlit 版本</a>
+      </div>
+      <p class="note" style="color:#D6E0FF">GitHub 源码另存于个人仓库，本地可零 Key 运行。</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Influencer BD Assistant · 个人作品集项目 · Built with Python / Streamlit / Pandas / Plotly / SQLite</div>
+</footer>
+
+</body>
+</html>
