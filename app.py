@@ -15,7 +15,8 @@ from modules import (brand as brand_page,
                      crm_page,
                      reply_page,
                      overview_page,
-                     settings_page)
+                     settings_page,
+                     intro_page)
 
 st.set_page_config(
     page_title="Influencer BD Assistant",
@@ -40,6 +41,7 @@ st.sidebar.title("🚀 Influencer BD")
 st.sidebar.caption("AI-Powered Overseas Creator Workbench")
 
 NAV = {
+    "📄 Project Intro": intro_page.render,
     "📊 Overview": overview_page.render,
     "🏷️ Brand & Product": brand_page.render,
     "👥 Influencer Database": inf_page.render,
