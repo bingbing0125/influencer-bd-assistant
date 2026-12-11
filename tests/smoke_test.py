@@ -4,7 +4,7 @@ from streamlit.testing.v1 import AppTest
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-PAGES = ["📊 Overview", "🏷️ Brand & Product", "👥 Influencer Database",
+PAGES = ["📄 Project Intro", "📊 Overview", "🏷️ Brand & Product", "👥 Influencer Database",
          "🎯 AI Creator Matching", "✉️ Email Generator", "🧪 Prompt Engineering",
          "🤝 BD CRM", "💬 Reply Analyzer", "⏱️ Analytics & Efficiency", "⚙️ Settings"]
 
